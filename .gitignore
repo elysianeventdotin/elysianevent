@@ -17,6 +17,7 @@ out/
 # Build
 build/
 dist/
+*.tsbuildinfo
 
 # Logs
 *.log

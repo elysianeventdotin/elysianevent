@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { brand } from './brand';
+import { brand, socials } from './brand';
 import { services, slug } from './services';
 import type { MenuCategory } from './menu';
 
@@ -31,6 +31,7 @@ export const businessLd = {
       '@type': 'LocalBusiness', ...org, name: brand.full, alternateName: brand.name, url: brand.url,
       description: pages.home.description, foundingDate: String(brand.est),
       logo: abs('/icons/icon-512.png'), image: abs(pages.home.og), telephone: brand.contacts[0].tel, email: brand.email,
+      sameAs: socials.filter((s) => s.name !== 'WhatsApp').map((s) => s.url), // a chat link is not a profile
       address: { '@type': 'PostalAddress', addressLocality: brand.locality, addressRegion: brand.region, addressCountry: 'IN' },
       areaServed: { '@type': 'State', name: brand.region },
       contactPoint: brand.contacts.map((c) => ({ '@type': 'ContactPoint', name: c.name, telephone: c.tel, url: c.wa, contactType: 'reservations', areaServed: 'IN' })),

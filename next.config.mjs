@@ -13,7 +13,7 @@ export default {
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
       ] },
       { source: '/:dir(img|og|icons)/:file*', headers: cache('public, max-age=2592000, stale-while-revalidate=86400') },
-      { source: '/:file(logo.png|logo-mark.png|favicon.png)', headers: cache('public, max-age=2592000, stale-while-revalidate=86400') },
+      { source: '/:file(logo.png|logo-mark.png)', headers: cache('public, max-age=2592000, stale-while-revalidate=86400') },
     ];
   },
 };

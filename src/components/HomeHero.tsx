@@ -35,7 +35,7 @@ export default function HomeHero() {
       <div className="sticky top-0 h-[100svh] min-h-[36rem] overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_70%_45%,rgba(40,92,65,.5),transparent_70%)] max-lg:bg-[radial-gradient(90%_45%_at_50%_32%,rgba(40,92,65,.55),transparent_75%)]" />
         {mode === 'light' && <LightField progress={p} onFail={fail} />}
-        {mode === 'photo' && <Image src="/img/hero-mandap.webp" alt="" fill sizes="100vw" className="object-cover opacity-30" />}
+        {mode === 'photo' && <Image src="/img/hero-buffet.webp" alt="" fill sizes="100vw" className="object-cover opacity-80 max-lg:!h-3/5" />}
         {mode === 'photo' && <div className="absolute inset-0 bg-gradient-to-r from-forest-ink via-forest-ink/60 to-transparent" />}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-transparent via-forest-ink/80 to-transparent lg:hidden" />
         <div className="wrap relative h-full">
@@ -45,9 +45,9 @@ export default function HomeHero() {
                 <HeroTitle lines={['Event catering']} em="made simple" />
                 <div className="fade-up" style={{ animationDelay: '.5s' }}>
                   <p className="lede mt-6 max-w-md text-ivory/75 lg:mt-8">Event management and catering from Malappuram, Kerala. Delicious food, real flowers and warm light for your most special moments.</p>
-                  <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-10">
+                  <div className="mt-8 flex items-center gap-2 sm:gap-3 lg:mt-10 max-sm:[&>*]:flex-auto max-sm:[&>*]:gap-2 max-sm:[&>*]:whitespace-nowrap max-sm:[&>*]:px-3 max-sm:[&>*]:text-[.85rem]">
                     <Link href="/contact" className="btn">Reserve your date <ArrowRight weight="light" size={18} /></Link>
-                    <a href={`tel:${brand.contacts[0].tel}`} className="btn btn-glass">{brand.contacts[0].phone}</a>
+                    <a href={`tel:${brand.contacts[0].tel}`} className="btn btn-glass">Call us</a>
                   </div>
                 </div>
               </Chapter>

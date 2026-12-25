@@ -1,6 +1,6 @@
 # Image credits
 
-Photos from Unsplash (free under the Unsplash License, https://unsplash.com/license), downloaded locally and converted to WebP. Poster crops (buffet-light, garden-buffet, mandap, copper-line) are from Elysian's own posters.
+Photos from Unsplash (free under the Unsplash License, https://unsplash.com/license), downloaded locally and converted to WebP. The poster crop garden-buffet is from Elysian's own poster.
 
 | File | Unsplash source | Subject |
 |---|---|---|
@@ -19,7 +19,6 @@ Photos from Unsplash (free under the Unsplash License, https://unsplash.com/lice
 | cat-corporate.webp | https://images.unsplash.com/photo-1732850714203-d40cd333968e | Guests at a buffet line |
 | cat-wedding.webp | https://images.unsplash.com/photo-1788619378696-c77352c43a88 | Traditional meal served on banana leaves |
 | g-ritual.webp | https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2 | Couple performing a wedding ritual under a floral canopy |
-| hero-mandap.webp | https://images.unsplash.com/photo-1772127822552-ce9ef537bdcf | Golden wedding mandap with hanging garlands and floral aisle |
 | g-arch.webp | https://images.unsplash.com/photo-1785336872679-68dc5a374172 | Archway adorned with white flowers under spotlights |
 | g-table.webp | https://images.unsplash.com/photo-1660511057210-f7fba78d2741 | Table with white flowers and candles |
 | g-thali.webp | https://images.unsplash.com/photo-1789993494863-437bee68f8e6 | Thali with appam, papadum and curries |
@@ -34,3 +33,5 @@ Photos from Unsplash (free under the Unsplash License, https://unsplash.com/lice
 | hdr-story.webp | https://images.unsplash.com/photo-1707333513884-34c7881fb4ee | Table set for a wedding reception |
 | hdr-services.webp | https://images.unsplash.com/photo-1665607437981-973dcd6a22bb | Large room with tables set for a wedding |
 | hdr-contact.webp | https://images.unsplash.com/photo-1505406165273-6631d6f7fc68 | White flowers |
+
+`hero-buffet.webp`, `hero-buffet-sm.webp` and `hero-buffet-depth.webp` are an enlarged copy of garden-buffet.webp (Elysian poster) and its depth map, used for the 3D home hero.

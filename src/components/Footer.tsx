@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { FacebookLogo, InstagramLogo, WhatsappLogo, XLogo, YoutubeLogo } from '@phosphor-icons/react/dist/ssr';
 import { Logo } from './Logo';
-import { brand } from '@/lib/brand';
+import { brand, socials } from '@/lib/brand';
+const icons = { Instagram: InstagramLogo, Facebook: FacebookLogo, YouTube: YoutubeLogo, X: XLogo, WhatsApp: WhatsappLogo };
 export default function Footer() {
   return (
     <footer className="border-t border-ivory/10 bg-forest-ink text-ivory/75">
@@ -9,6 +11,18 @@ export default function Footer() {
           <Logo variant="white" className="h-28" />
           <p className="mt-8 max-w-sm leading-relaxed">Food, flowers and gentle hospitality for the days you will remember. We make your dream day beautiful, with the best service at a fair cost.</p>
           <p className="d3 mt-8 text-gold-light">You enjoy the moments.</p>
+          {socials.length > 0 && (
+            <ul className="mt-8 flex gap-3" aria-label="Social media">
+              {socials.map(({ name, url }) => {
+                const Icon = icons[name];
+                return (
+                  <li key={name}>
+                    <a href={url} target="_blank" rel="noopener" aria-label={`Elysian on ${name}`} className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory transition duration-500 hover:border-gold-light hover:text-gold-light"><Icon weight="light" size={22} /></a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
         <nav className="md:col-span-3" aria-label="Footer">
           <ul className="space-y-2">{[['/', 'Home'], ['/our-story', 'Our Story'], ['/services', 'Services'], ['/brochure', 'Food Menu'], ['/contact', 'Contact']].map(([h, l]) => <li key={h}><Link href={h} className="text-lg font-light text-ivory transition duration-500 hover:text-gold-light">{l}</Link></li>)}</ul>
