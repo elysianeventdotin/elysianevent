@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 type V = 'green' | 'gold' | 'white';
-const fills: Record<V, string> = { green: 'bg-forest', gold: 'bg-gold-grad', white: 'bg-ivory' };
+const fills: Record<V, string> = { green: 'bg-forest', gold: 'bg-gold', white: 'bg-ivory' };
 const mask = (img: string, ratio: string): CSSProperties => ({
   aspectRatio: ratio,
   WebkitMaskImage: `url('${img}')`, maskImage: `url('${img}')`,

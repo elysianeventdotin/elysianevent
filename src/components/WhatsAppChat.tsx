@@ -29,12 +29,12 @@ export default function WhatsAppChat() {
     window.open(`${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   }
   return (
-    <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div
             key="panel" role="dialog" aria-label="WhatsApp chat"
-            className="flex h-[480px] max-h-[70vh] w-[min(92vw,380px)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-forest/10 bg-[#ECE5DD] shadow-2xl shadow-forest-ink/40"
+            className="flex h-[480px] max-h-[70vh] w-[min(92vw,380px)] origin-bottom-right flex-col overflow-hidden rounded-sm border border-forest/10 bg-[#ECE5DD] shadow-2xl shadow-forest-ink/40"
             initial={{ opacity: 0, y: 24, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.92 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-3 bg-forest-deep px-4 py-3 text-ivory">
@@ -69,9 +69,9 @@ export default function WhatsAppChat() {
       </AnimatePresence>
       <button
         onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close WhatsApp chat' : 'Chat with us on WhatsApp'}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-forest-ink/30 transition hover:scale-105"
+        className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-forest-ink text-gold-light shadow-xl shadow-forest-ink/30 transition duration-500 hover:bg-gold hover:text-forest-ink"
       >
-        {open ? <X size={26} weight="light" /> : <WhatsappLogo weight="fill" size={30} />}
+        {open ? <X size={26} weight="light" /> : <WhatsappLogo weight="light" size={28} />}
       </button>
     </div>
   );

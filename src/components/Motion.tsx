@@ -1,88 +1,69 @@
 'use client';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, MotionConfig, useScroll, useTransform, type MotionValue, type Variants } from 'framer-motion';
 import { useRef, type ReactNode } from 'react';
 import Image from 'next/image';
 const ease = [0.22, 1, 0.36, 1] as const;
-export function Reveal({ children, delay = 0, className = '', y = 40 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
-  return <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1, delay, ease }}>{children}</motion.div>;
+const inOut = [0.76, 0, 0.24, 1] as const;
+
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
-export function SplitText({ text, className = '', delay = 0, as = 'span' }: { text: string; className?: string; delay?: number; as?: 'span' | 'h1' | 'h2' }) {
-  const Tag = motion[as];
-  return (
-    <Tag className={className} initial="h" whileInView="s" viewport={{ once: true }} aria-label={text}>
-      {text.split(' ').map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
-          <motion.span className="inline-block" variants={{ h: { y: '110%' }, s: { y: 0, transition: { duration: 1.1, delay: delay + i * 0.08, ease } } }}>{w}&nbsp;</motion.span>
-        </span>
-      ))}
-    </Tag>
-  );
+
+export function Reveal({ children, delay = 0, className = '', y = 32 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+  return <motion.div className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 1.2, delay, ease }}>{children}</motion.div>;
 }
-export function HeroBackdrop({ src, alt = '', position = 'object-center', quality = 90 }: { src: string; alt?: string; position?: string; quality?: number }) {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 900], [0, 150]);
+
+/** Heading whose words rise from behind their baseline. `em` is set in italic. */
+export function SplitText({ text, em, delay = 0 }: { text: string; em?: string; delay?: number }) {
+  const words = [...text.split(' ').map((w) => ({ w, i: false })), ...(em ? em.split(' ').map((w) => ({ w, i: true })) : [])];
   return (
-    <motion.div className="absolute inset-0" style={{ y }}>
-      <motion.div className="absolute inset-0" initial={{ scale: 1.14, opacity: 0.3 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 2.8, ease }}>
-        <Image src={src} alt={alt} fill priority sizes="100vw" quality={quality} className={`object-cover ${position}`} />
-      </motion.div>
-    </motion.div>
-  );
-}
-export function ArchImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 900], [0, -90]);
-  return (
-    <motion.div className={className} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.6, delay: 0.9, ease }}>
-      <motion.div style={{ y }} className="h-full w-full">
-        <div className="relative h-full w-full overflow-hidden rounded-t-full shadow-[0_60px_120px_-40px_rgba(0,0,0,.7)] ring-1 ring-gold/50">
-          <Image src={src} alt={alt} fill sizes="(max-width:1024px) 0vw, 22vw" className="object-cover" />
-          <div className="absolute inset-0 rounded-t-full ring-1 ring-inset ring-ivory/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-ink/35 via-transparent to-transparent" />
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-export function RotatingBadge({ className = '', text = 'ELYSIAN EVENT MANAGEMENT · KERALA · EST 2025 ·' }: { className?: string; text?: string }) {
-  const rm = useReducedMotion();
-  return (
-    <motion.div className={className} animate={rm ? undefined : { rotate: 360 }} transition={{ duration: 26, repeat: Infinity, ease: 'linear' }} aria-hidden="true">
-      <svg viewBox="0 0 120 120" className="h-full w-full">
-        <defs><path id="badge-circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" fill="none" /></defs>
-        <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" strokeWidth="0.6" opacity=".4" />
-        <text className="fill-current text-[8px] font-semibold uppercase" style={{ letterSpacing: '0.18em' }}>
-          <textPath href="#badge-circ" textLength="286" lengthAdjust="spacingAndGlyphs">{text}</textPath>
-        </text>
-        <path d="M60 50 C67 55 68 65 60 70 C52 65 53 55 60 50z" fill="none" stroke="currentColor" strokeWidth="1" />
-      </svg>
-    </motion.div>
-  );
-}
-export function ParallaxImage({ src, alt, className = '', strength = 80, priority = false }: { src: string; alt: string; className?: string; strength?: number; priority?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [-strength, strength]);
-  return (
-    <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div style={{ y }} className="absolute -inset-y-[100px] inset-x-0">
-        <Image src={src} alt={alt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" priority={priority} />
-      </motion.div>
-    </div>
-  );
-}
-export function Marquee({ items }: { items: string[] }) {
-  const row = [...items, ...items];
-  return (
-    <div className="relative overflow-hidden border-y border-gold/30 bg-forest-deep py-6 text-ivory" aria-label={items.join(', ')}>
-      <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap" aria-hidden="true">
-        {row.map((s, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-3xl italic md:text-4xl">
-            {s}
-            <svg viewBox="0 0 20 20" className="h-4 w-4 text-gold"><path d="M10 1 C15 6 15 14 10 19 C5 14 5 6 10 1z" fill="none" stroke="currentColor" /></svg>
+    <motion.span initial="h" whileInView="s" viewport={{ once: true, amount: 0.3 }}>
+      <span className="sr-only">{em ? `${text} ${em}` : text}</span>
+      <span aria-hidden="true">
+        {words.map(({ w, i }, n) => (
+          <span key={n}>
+            <span className="-mx-[.08em] -mb-[.2em] inline-block overflow-hidden px-[.08em] pb-[.2em] align-bottom">
+              <motion.span className={`inline-block ${i ? 'italic' : ''}`} variants={{ h: { y: '115%' }, s: { y: 0, transition: { duration: 1.3, delay: delay + n * 0.06, ease } } }}>{w}</motion.span>
+            </span>{' '}
           </span>
         ))}
-      </div>
-    </div>
+      </span>
+    </motion.span>
   );
+}
+
+const clip: Variants = { h: { clipPath: 'inset(100% 0% 0% 0%)' }, s: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.5, ease: inOut } } };
+
+/** Photograph that unveils from below, then drifts gently against the scroll. */
+export function Photo({ src, alt, className = '', sizes = '(max-width:768px) 100vw, 50vw', drift = 6, position = 'object-center', priority = false }: { src: string; alt: string; className?: string; sizes?: string; drift?: number; position?: string; priority?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], [`-${drift}%`, `${drift}%`]);
+  return (
+    <motion.div ref={ref} className={`relative ${className}`} initial="h" whileInView="s" viewport={{ once: true, amount: 0.15 }}>
+      <motion.div variants={clip} className="absolute inset-0 overflow-hidden">
+        <motion.div style={{ y }} className="absolute inset-x-0 -inset-y-[7%]">
+          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`object-cover ${position}`} />
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export function HeroDrift({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 900], [0, 140]);
+  return <motion.div className={className} style={{ y }}>{children}</motion.div>;
+}
+
+function Word({ children, p, range }: { children: string; p: MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(p, range, [0.18, 1]);
+  return <motion.span style={{ opacity }}>{children}{' '}</motion.span>;
+}
+/** A statement that comes to light word by word as it is read down the page. */
+export function Statement({ text, className = '' }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.88', 'end 0.55'] });
+  const words = text.split(' ');
+  return <p ref={ref} className={className}>{words.map((w, i) => <Word key={i} p={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{w}</Word>)}</p>;
 }

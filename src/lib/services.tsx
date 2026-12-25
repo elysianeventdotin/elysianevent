@@ -17,3 +17,4 @@ export const catering = [
   { name: 'Corporate Events', img: '/img/cat-corporate.webp', Icon: Buildings, text: 'Buffets and working lunches that arrive on time and look as good as they taste.' },
   { name: 'Wedding Catering', img: '/img/cat-wedding.webp', Icon: Champagne, text: 'Grand copper buffets and generous feasts, warm from the first serving to the last.' },
 ];
+export const slug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');

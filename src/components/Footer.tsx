@@ -1,38 +1,31 @@
 import Link from 'next/link';
-import { Phone, WhatsappLogo, Globe } from '@phosphor-icons/react/dist/ssr';
 import { Logo } from './Logo';
 import { brand } from '@/lib/brand';
-import { Sprig } from './Floral';
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-forest-ink text-ivory/80">
-      <Sprig className="absolute -left-6 bottom-0 h-72 text-gold/25" />
-      <Sprig className="absolute -right-6 bottom-0 h-72 text-gold/25" flip />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Logo variant="white" className="h-20" />
-          <p className="mt-6 max-w-sm leading-relaxed">Food, flowers and gentle hospitality for the days you will remember. We make your dream day beautiful, with the best service at a fair cost.</p>
-          <p className="mt-6 font-script text-3xl text-gold-light">You enjoy the Moments.</p>
+    <footer className="bg-forest-ink text-ivory/75">
+      <div className="wrap grid gap-14 py-20 md:grid-cols-12 md:py-28">
+        <div className="md:col-span-5">
+          <Logo variant="white" className="h-28" />
+          <p className="mt-8 max-w-sm leading-relaxed">Food, flowers and gentle hospitality for the days you will remember. We make your dream day beautiful, with the best service at a fair cost.</p>
+          <p className="mt-6 font-script text-4xl text-gold-light">You enjoy the Moments.</p>
         </div>
-        <div>
-          <p className="eyebrow text-gold">Explore</p>
-          <ul className="mt-5 space-y-3">{[['/', 'Home'], ['/our-story', 'Our Story'], ['/services', 'Services'], ['/brochure', 'Food Menu'], ['/contact', 'Contact']].map(([h, l]) => <li key={h}><Link href={h} className="hover:text-gold-light">{l}</Link></li>)}</ul>
-        </div>
-        <div>
-          <p className="eyebrow text-gold">Reach us</p>
-          <ul className="mt-5 space-y-4">
-            {brand.contacts.map((c) => (
-              <li key={c.tel}><p className="text-ivory">{c.name}</p>
-                <div className="mt-1 flex items-center gap-4 text-sm">
-                  <a href={`tel:${c.tel}`} className="flex items-center gap-1.5 hover:text-gold-light"><Phone weight="light" size={16} />{c.phone}</a>
-                  <a href={c.wa} aria-label={`WhatsApp ${c.name}`} className="hover:text-gold-light"><WhatsappLogo weight="light" size={18} /></a>
-                </div></li>
-            ))}
-            <li><a href={`https://${brand.site}`} className="flex items-center gap-1.5 text-sm hover:text-gold-light"><Globe weight="light" size={16} />{brand.site}</a></li>
-          </ul>
+        <nav className="md:col-span-3" aria-label="Footer">
+          <ul className="space-y-2">{[['/', 'Home'], ['/our-story', 'Our Story'], ['/services', 'Services'], ['/brochure', 'Food Menu'], ['/contact', 'Contact']].map(([h, l]) => <li key={h}><Link href={h} className="font-display text-2xl text-ivory transition duration-500 hover:text-gold-light">{l}</Link></li>)}</ul>
+        </nav>
+        <div className="space-y-7 md:col-span-4">
+          {brand.contacts.map((c) => (
+            <div key={c.tel}>
+              <p className="label text-gold">{c.name}</p>
+              <a href={`tel:${c.tel}`} className="mt-1 block font-display text-3xl font-light text-ivory transition duration-500 hover:text-gold-light">{c.phone}</a>
+              <a href={c.wa} target="_blank" rel="noopener" aria-label={`WhatsApp ${c.name}`} className="link mt-2 text-sm">WhatsApp</a>
+            </div>
+          ))}
         </div>
       </div>
-      <div className="relative border-t border-ivory/10 py-6 text-center text-xs tracking-widest text-ivory/50">© {new Date().getFullYear()} ELYSIAN EVENT MANAGEMENT · EST 2025</div>
+      <div className="wrap"><div className="flex flex-wrap justify-between gap-3 border-t border-ivory/15 py-7 pr-16 text-sm text-ivory/60">
+        <p>© {new Date().getFullYear()} {brand.full}</p><p>Malappuram, Kerala. Established {brand.est}</p>
+      </div></div>
     </footer>
   );
 }

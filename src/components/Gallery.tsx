@@ -1,62 +1,42 @@
+'use client';
 import Image from 'next/image';
-import { Reveal } from './Motion';
-import { Corner, Bloom, Ornament, Jasmine } from './Floral';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { SplitText } from './Motion';
 import { alt } from '@/lib/alts';
-type Tile = { src: string; cap: string; aspect: string; arch?: boolean };
-const columns: { off: string; tiles: Tile[] }[] = [
-  { off: '', tiles: [
-    { src: '/img/g-ritual.webp', cap: 'Ceremony', aspect: 'aspect-[4/3]' },
-    { src: '/img/g-desserts.webp', cap: 'Sweet tables', aspect: 'aspect-[3/4]' },
-  ]},
-  { off: 'pt-8 md:pt-16', tiles: [
-    { src: '/img/g-thali.webp', cap: 'Kerala flavours', aspect: 'aspect-[3/4]' },
-    { src: '/img/g-outdoor-stage.webp', cap: 'Garden stages', aspect: 'aspect-[4/3]' },
-  ]},
-  { off: 'md:pt-28', tiles: [
-    { src: '/img/g-arch.webp', cap: 'Floral arches', aspect: 'aspect-[3/4]', arch: true },
-    { src: '/img/g-longtable.webp', cap: 'Long-table feasts', aspect: 'aspect-[4/3]' },
-  ]},
-  { off: 'pt-8 md:pt-10', tiles: [
-    { src: '/img/g-couple.webp', cap: 'Moments', aspect: 'aspect-[4/5]' },
-    { src: '/img/g-table.webp', cap: 'Candlelit tables', aspect: 'aspect-[4/5]' },
-  ]},
+const tiles = [
+  { src: '/img/g-ritual.webp', cap: 'Ceremony', w: 'w-[82vw] lg:w-[78vh]' },
+  { src: '/img/g-couple.webp', cap: 'Moments', w: 'w-[64vw] lg:w-[38vh]' },
+  { src: '/img/g-desserts.webp', cap: 'Sweet tables', w: 'w-[64vw] lg:w-[38vh]' },
+  { src: '/img/g-outdoor-stage.webp', cap: 'Garden stages', w: 'w-[82vw] lg:w-[78vh]' },
+  { src: '/img/g-table.webp', cap: 'Candlelit tables', w: 'w-[64vw] lg:w-[38vh]' },
+  { src: '/img/g-arch.webp', cap: 'Floral arches', w: 'w-[64vw] lg:w-[38vh]' },
 ];
+/** Desktop: the strip travels sideways as the page scrolls. Touch and reduced motion: a plain swipeable strip. */
 export default function Gallery() {
+  const ref = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null);
+  const [dist, setDist] = useState(0);
+  useEffect(() => {
+    const mq = matchMedia('(min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+    const f = () => setDist(mq.matches && track.current ? Math.max(0, track.current.scrollWidth - document.documentElement.clientWidth) : 0);
+    f(); addEventListener('resize', f); mq.addEventListener('change', f);
+    return () => { removeEventListener('resize', f); mq.removeEventListener('change', f); };
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
   return (
-    <section className="relative overflow-hidden bg-ivory px-6 py-28">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(201,162,75,.08),transparent_60%)]" />
-      <Jasmine className="absolute left-6 top-10 h-24 w-36 text-gold/60" />
-      <Bloom className="absolute right-10 top-16 hidden h-20 w-20 text-gold/50 md:block" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="text-center">
-          <p className="eyebrow flex items-center justify-center gap-4 text-gold-dark"><span className="h-px w-8 bg-gold-dark/60" aria-hidden="true" />A glimpse of the feeling<span className="h-px w-8 bg-gold-dark/60" aria-hidden="true" /></p>
-          <h2 className="mt-5 font-display text-5xl text-forest md:text-6xl">You enjoy the <span className="font-script text-gold-grad text-6xl md:text-7xl">Moments</span></h2>
-          <Ornament className="mx-auto mt-6 h-6 w-64 text-gold" />
-        </div>
-        <div className="relative mt-16">
-          <Corner className="absolute -left-5 -top-5 z-10 h-24 w-24 text-gold" />
-          <Corner className="absolute -bottom-5 -right-5 z-10 h-24 w-24 rotate-180 text-gold" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
-            {columns.map((col, ci) => (
-              <div key={ci} className={`flex flex-col gap-8 md:gap-10 ${col.off}`}>
-                {col.tiles.map((t, i) => (
-                  <Reveal key={t.src} delay={(ci * 2 + i) * 0.07} y={50}>
-                    <figure className="group">
-                      <div className={`relative overflow-hidden ${t.aspect} ${t.arch ? 'rounded-t-[10rem]' : ''}`}>
-                        <Image src={t.src} alt={alt(t.src)} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition duration-[1.6s] ease-out group-hover:scale-[1.06]" />
-                        <div className="absolute inset-0 bg-forest-ink/0 transition duration-700 group-hover:bg-forest-ink/10" />
-                        <div className="pointer-events-none absolute inset-3 border border-ivory/0 transition duration-700 group-hover:border-ivory/70" />
-                      </div>
-                      <figcaption className="mt-3 flex items-baseline justify-between gap-2">
-                        <span className="font-script text-xl leading-none text-forest transition group-hover:text-gold-dark md:text-2xl">{t.cap}</span>
-                        <span className="eyebrow text-[.6rem] text-gold-dark/70">{String(ci * 2 + i + 1).padStart(2, '0')}</span>
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                ))}
-              </div>
+    <section ref={ref} className="relative bg-ivory" style={dist ? { height: `calc(100vh + ${dist}px)` } : undefined}>
+      <div className={dist ? 'sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-16' : 'overflow-hidden py-24'}>
+        <div className="wrap"><h2 className="d2 text-forest"><SplitText text="You enjoy" em="the moments" /></h2></div>
+        <div className={dist ? '' : 'no-bar snap-x snap-mandatory scroll-px-5 overflow-x-auto'} tabIndex={dist ? undefined : 0} role="group" aria-label="Photographs">
+          <motion.div ref={track} style={{ x }} className="mt-10 flex w-max gap-4 px-[clamp(1.25rem,4.5vw,5rem)] lg:mt-12 lg:gap-6">
+            {tiles.map((t) => (
+              <figure key={t.src} className={`${t.w} shrink-0 snap-start`}>
+                <div className="relative h-[96vw] max-h-[34rem] overflow-hidden lg:h-[54vh] lg:max-h-none"><Image src={t.src} alt={alt(t.src)} fill sizes="(max-width:1024px) 82vw, 50vw" className="object-cover" /></div>
+                <figcaption className="mt-4 font-display text-2xl text-forest">{t.cap}</figcaption>
+              </figure>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
