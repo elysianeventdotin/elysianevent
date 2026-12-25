@@ -6,13 +6,13 @@ const icons = { Instagram: InstagramLogo, Facebook: FacebookLogo, YouTube: Youtu
 export default function Footer() {
   return (
     <footer className="border-t border-ivory/10 bg-forest-ink text-ivory/75">
-      <div className="wrap grid gap-14 py-20 md:grid-cols-12 md:py-28">
+      <div className="wrap grid gap-14 py-20 max-md:text-center md:grid-cols-12 md:py-28">
         <div className="md:col-span-5">
           <Logo variant="white" className="h-28" />
-          <p className="mt-8 max-w-sm leading-relaxed">Food, flowers and gentle hospitality for the days you will remember. We make your dream day beautiful, with the best service at a fair cost.</p>
+          <p className="mt-8 max-w-sm leading-relaxed max-md:mx-auto">Food, flowers and gentle hospitality for the days you will remember. We make your dream day beautiful, with the best service at a fair cost.</p>
           <p className="d3 mt-8 text-gold-light">You enjoy the moments.</p>
           {socials.length > 0 && (
-            <ul className="mt-8 flex gap-3" aria-label="Social media">
+            <ul className="mt-8 flex gap-3 max-md:justify-center" aria-label="Social media">
               {socials.map(({ name, url }) => {
                 const Icon = icons[name];
                 return (
@@ -37,7 +37,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="wrap"><div className="flex flex-wrap justify-between gap-3 border-t border-ivory/15 py-7 pr-16 text-sm text-ivory/60">
+      <div className="wrap"><div className="flex flex-wrap justify-between gap-3 border-t border-ivory/15 py-7 text-sm text-ivory/60 max-md:flex-col max-md:items-center max-md:pb-24 max-md:text-center md:pr-16">
         <p>© {new Date().getFullYear()} {brand.full}</p>
         <p>Malappuram, Kerala. Established {brand.est}</p>
         <p>Powered by <a href="https://www.gooseroot.com" target="_blank" rel="noopener" className="text-ivory transition duration-500 hover:text-gold-light">Gooseroot Technologies</a></p>
