@@ -13,14 +13,14 @@ export default function EnquiryForm() {
   }
   return (
     <form onSubmit={submit} className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-      <label className="block"><span className="label text-forest-ink/75">Name</span><input required name="name" autoComplete="name" className="field" placeholder="Your full name" /></label>
-      <label className="block"><span className="label text-forest-ink/75">Phone</span><input required name="phone" type="tel" autoComplete="tel" className="field" placeholder="+91" /></label>
-      <label className="block"><span className="label text-forest-ink/75">Event type</span><select required name="type" className="field" defaultValue=""><option value="" disabled>Select an event</option>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
-      <label className="block"><span className="label text-forest-ink/75">Date</span><input required name="date" type="date" className="field" /></label>
-      <label className="block"><span className="label text-forest-ink/75">Guests</span><input name="guests" type="number" min={1} className="field" placeholder="Approximate count" /></label>
-      <label className="block"><span className="label text-forest-ink/75">Send to</span><select value={to} onChange={(e) => setTo(e.target.value)} className="field">{brand.contacts.map((c) => <option key={c.wa} value={c.wa}>{c.name}</option>)}</select></label>
-      <label className="block sm:col-span-2"><span className="label text-forest-ink/75">Message</span><textarea name="message" rows={4} className="field" placeholder="Tell us about the day you imagine" /></label>
-      <button className="btn btn-dark mt-2 sm:col-span-2 sm:justify-self-start">Continue on WhatsApp <WhatsappLogo weight="light" size={20} /></button>
+      <label className="block"><span className="label text-ivory/70">Name</span><input required name="name" autoComplete="name" className="field" placeholder="Your full name" /></label>
+      <label className="block"><span className="label text-ivory/70">Phone</span><input required name="phone" type="tel" autoComplete="tel" className="field" placeholder="+91" /></label>
+      <label className="block"><span className="label text-ivory/70">Event type</span><select required name="type" className="field" defaultValue=""><option value="" disabled>Select an event</option>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
+      <label className="block"><span className="label text-ivory/70">Date</span><input required name="date" type="date" className="field" /></label>
+      <label className="block"><span className="label text-ivory/70">Guests</span><input name="guests" type="number" min={1} className="field" placeholder="Approximate count" /></label>
+      <label className="block"><span className="label text-ivory/70">Send to</span><select value={to} onChange={(e) => setTo(e.target.value)} className="field">{brand.contacts.map((c) => <option key={c.wa} value={c.wa}>{c.name}</option>)}</select></label>
+      <label className="block sm:col-span-2"><span className="label text-ivory/70">Message</span><textarea name="message" rows={4} className="field" placeholder="Tell us about the day you imagine" /></label>
+      <button className="btn mt-2 sm:col-span-2 sm:justify-self-start">Continue on WhatsApp <WhatsappLogo weight="light" size={20} /></button>
     </form>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import * as m from 'framer-motion/m';
+import { AnimatePresence } from 'framer-motion';
 import { PaperPlaneRight, WhatsappLogo, X } from '@phosphor-icons/react';
 import { brand } from '@/lib/brand';
 const wa = brand.contacts[0].wa;
@@ -32,7 +33,7 @@ export default function WhatsAppChat() {
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="panel" role="dialog" aria-label="WhatsApp chat"
             className="flex h-[480px] max-h-[70vh] w-[min(92vw,380px)] origin-bottom-right flex-col overflow-hidden rounded-sm border border-forest/10 bg-[#ECE5DD] shadow-2xl shadow-forest-ink/40"
             initial={{ opacity: 0, y: 24, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.92 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -64,7 +65,7 @@ export default function WhatsAppChat() {
                 <button type="submit" aria-label="Send on WhatsApp" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:brightness-105"><PaperPlaneRight weight="fill" size={20} /></button>
               </div>
             </form>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <button
